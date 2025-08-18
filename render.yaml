@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nurse-pay-calculator
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd my_streamlit_app && gunicorn flask_app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.16
+      - key: GSA_API_KEY
+        sync: false
+    healthCheckPath: /
+    autoDeploy: true

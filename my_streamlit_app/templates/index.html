@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NursePay Analytics - Financial Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: #1e293b;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Top Header */
+        .top-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .title-with-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .nursing-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .header-left h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        .header-left p {
+            color: #64748b;
+            font-size: 1.5rem;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+
+
+
+
+
+
+
+
+        /* Calculator Section */
+        .calculator-section {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        /* Rates Display */
+        .rates-display {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin: 20px 0;
+            display: none;
+        }
+
+        .rates-display.show {
+            display: block;
+        }
+
+        .rates-display h4 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: -0.01em;
+        }
+
+        .month-selector {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .month-selector select {
+            padding: 14px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: white;
+            color: #1e293b;
+            font-size: 1.1rem;
+            font-weight: 500;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .calculator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .calculator-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: -0.01em;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #374151;
+            font-size: 1.1rem;
+            letter-spacing: 0.01em;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 16px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: white;
+            color: #1e293b;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            letter-spacing: 0.01em;
+        }
+
+        .btn-primary {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #7c3aed;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Loading State */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .loading p {
+            font-size: 1.2rem;
+            color: #64748b;
+            font-weight: 500;
+            margin-top: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 5px solid #e2e8f0;
+            border-top: 5px solid #8b5cf6;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Results Section */
+        .results-section {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .results-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: -0.01em;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            color: #374151;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .metric-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1e293b;
+            letter-spacing: -0.02em;
+        }
+
+        .metric-value.highlight {
+            color: #8b5cf6;
+        }
+
+        /* Warning and Info */
+        .warning, .info {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .warning.show, .info.show {
+            display: block;
+        }
+
+        .warning {
+            border-left: 4px solid #f59e0b;
+            color: #92400e;
+            background: #fef3c7;
+        }
+
+        .info {
+            border-left: 4px solid #8b5cf6;
+            color: #1e40af;
+            background: #dbeafe;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .top-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+
+            .title-with-logo {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Main Container -->
+    <div class="main-container">
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <div class="top-header">
+                <div class="header-left">
+                    <div class="title-with-logo">
+                        <div class="nursing-logo">
+                            <i class="fas fa-user-nurse"></i>
+                        </div>
+                        <h1>Nurse Pay Calculator</h1>
+                    </div>
+                    <p>Calculate your estimated weekly pay with real-time per diem rates from the GSA API</p>
+                </div>
+                
+
+            </div>
+
+
+
+
+
+
+
+            <!-- Calculator Section -->
+            <div class="calculator-section" id="calculator">
+                <div class="calculator-header">
+                    <div class="calculator-title">Calculate Your Nurse Pay</div>
+                </div>
+                
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="zipCode">ZIP Code</label>
+                        <input type="text" id="zipCode" placeholder="e.g., 20032" maxlength="5">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="fiscalYear">Fiscal Year</label>
+                        <select id="fiscalYear">
+                            {% for year in years_to_offer %}
+                            <option value="{{ year }}" {% if year == years_to_offer[-1] %}selected{% endif %}>
+                                FY{{ year }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="hourlyRate">Hourly Rate ($)</label>
+                        <input type="number" id="hourlyRate" value="70.00" step="0.01" min="0">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="weeklyHours">Weekly Hours</label>
+                        <input type="number" id="weeklyHours" value="36.0" step="0.5" min="0">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="taxPercentage">Suggested Tax %</label>
+                        <input type="number" id="taxPercentage" value="25" min="0" max="50">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="fetchRates()">Fetch Annual Per Diem Data</button>
+                    <button class="btn btn-secondary" onclick="calculatePay()" id="calculateBtn" disabled>Calculate Pay</button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Fetching rates from GSA API...</p>
+            </div>
+
+            <!-- Rates Display -->
+            <div class="rates-display" id="ratesDisplay">
+                <h4>Per Diem Rates</h4>
+                <div id="ratesInfo"></div>
+                <div class="month-selector">
+                    <label for="monthSelect">Select Month:</label>
+                    <select id="monthSelect" onchange="updateSelectedRates()"></select>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <div class="results-header">
+                    <div class="results-title">Your Pay Calculation Results</div>
+                </div>
+                <div class="results-grid" id="resultsGrid"></div>
+                <div class="warning" id="warningMessage"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentRates = null;
+        let selectedMonth = null;
+
+
+
+
+
+
+
+        async function fetchRates() {
+            const zipCode = document.getElementById('zipCode').value.trim();
+            const fiscalYear = document.getElementById('fiscalYear').value;
+            
+            if (!zipCode) {
+                alert('Please enter a ZIP code');
+                return;
+            }
+
+            showLoading(true);
+            
+            try {
+                const response = await fetch('/api/fetch-rates', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        zip_code: zipCode,
+                        fiscal_year: parseInt(fiscalYear)
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentRates = data.rates;
+                    displayRates(data.rates);
+                    showResultsSection(true);
+                    document.getElementById('calculateBtn').disabled = false;
+                } else {
+                    alert(data.message || 'Failed to fetch rates');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred while fetching rates');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function displayRates(rates) {
+            const monthNames = Object.keys(rates).sort((a, b) => {
+                const months = ['January', 'February', 'March', 'April', 'May', 'June',
+                              'July', 'August', 'September', 'October', 'November', 'December'];
+                return months.indexOf(a) - months.indexOf(b);
+            });
+
+            const monthSelect = document.getElementById('monthSelect');
+            monthSelect.innerHTML = '';
+            
+            monthNames.forEach(month => {
+                const option = document.createElement('option');
+                option.value = month;
+                option.textContent = month;
+                monthSelect.appendChild(option);
+            });
+
+            selectedMonth = monthNames[0];
+            updateSelectedRates();
+            showRatesDisplay(true);
+        }
+
+        function updateSelectedRates() {
+            selectedMonth = document.getElementById('monthSelect').value;
+            if (currentRates && selectedMonth) {
+                const [lodging, mie] = currentRates[selectedMonth];
+                document.getElementById('ratesInfo').innerHTML = `
+                    <p style="text-align: center; font-size: 1.1rem; color: #1e293b; background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                        <strong>${selectedMonth}:</strong> Lodging: $${lodging.toLocaleString('en-US', {minimumFractionDigits: 2})}/day, 
+                        M&IE: $${mie.toLocaleString('en-US', {minimumFractionDigits: 2})}/day
+                    </p>
+                `;
+            }
+        }
+
+        async function calculatePay() {
+            if (!currentRates) {
+                alert('Please fetch rates first');
+                return;
+            }
+
+            // Get the first available month for calculation
+            const monthNames = Object.keys(currentRates);
+            if (monthNames.length === 0) {
+                alert('No rates available');
+                return;
+            }
+
+            selectedMonth = monthNames[0];
+            const [lodging, mie] = currentRates[selectedMonth];
+            const hourlyRate = parseFloat(document.getElementById('hourlyRate').value);
+            const weeklyHours = parseFloat(document.getElementById('weeklyHours').value);
+            const taxPercentage = parseFloat(document.getElementById('taxPercentage').value);
+
+            try {
+                const response = await fetch('/api/calculate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        hourly_rate: hourlyRate,
+                        weekly_hours: weeklyHours,
+                        suggested_tax_percentage: taxPercentage,
+                        lodging_per_day: lodging,
+                        mie_per_day: mie
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayResults(data.results);
+                    showResultsSection(true);
+                } else {
+                    alert('Failed to calculate pay');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred while calculating pay');
+            }
+        }
+
+        function displayResults(results) {
+            const resultsGrid = document.getElementById('resultsGrid');
+            resultsGrid.innerHTML = `
+                <div class="metric-card fade-in-up">
+                    <div class="metric-label">Gross Weekly Pay</div>
+                    <div class="metric-value">$${results.excel_gross_weekly_pay.toLocaleString('en-US', {minimumFractionDigits: 2})}</div>
+                </div>
+                <div class="metric-card fade-in-up">
+                    <div class="metric-label">Per-Diem Rate</div>
+                    <div class="metric-value">$${results.excel_per_diem_rate.toLocaleString('en-US', {minimumFractionDigits: 2})}</div>
+                </div>
+                <div class="metric-card fade-in-up">
+                    <div class="metric-label">Estimated Tax Deduction</div>
+                    <div class="metric-value">$${results.estimated_tax_deduction.toLocaleString('en-US', {minimumFractionDigits: 2})}</div>
+                </div>
+                <div class="metric-card fade-in-up">
+                    <div class="metric-label">Take-Home Pay</div>
+                    <div class="metric-value highlight">$${results.take_home_pay.toLocaleString('en-US', {minimumFractionDigits: 2})}</div>
+                </div>
+                <div class="metric-card fade-in-up">
+                    <div class="metric-label">Effective Hourly Rate</div>
+                    <div class="metric-value">$${results.effective_hourly_rate.toLocaleString('en-US', {minimumFractionDigits: 2})}</div>
+                </div>
+                <div class="metric-card fade-in-up">
+                    <div class="metric-label">Weekly Minimum Wage</div>
+                    <div class="metric-value">$${results.weekly_minimum_wage.toLocaleString('en-US', {minimumFractionDigits: 2})}</div>
+                </div>
+            `;
+
+            // Show warning if effective hourly rate is below $15
+            const warningMessage = document.getElementById('warningMessage');
+            if (results.warning) {
+                warningMessage.innerHTML = `⚠️ Warning: The Effective Hourly Rate ($${results.effective_hourly_rate.toLocaleString('en-US', {minimumFractionDigits: 2})}) is less than $15.00.`;
+                warningMessage.classList.add('show');
+            } else {
+                warningMessage.classList.remove('show');
+            }
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').classList.toggle('show', show);
+        }
+
+        function showResultsSection(show) {
+            document.getElementById('resultsSection').classList.toggle('show', show);
+        }
+
+        function showRatesDisplay(show) {
+            document.getElementById('ratesDisplay').classList.toggle('show', show);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ready to use
+        });
+    </script>
+</body>
+</html>
