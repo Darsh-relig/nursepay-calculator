@@ -1,0 +1,134 @@
+<!-- navbar.html -->
+<header class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 border-b border-slate-200">
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+              
+    <a href="/" class="text-6xl font-bold text-slate-800 flex items-center" style="font-family: 'Comfortaa', sans-serif;">
+      <span class="rounded-md p-2">
+        <img src="Assets/Asset 1@300x.png" class="h-20 w-18" alt="Ally Logo">
+      </span>
+      Ally
+    </a>
+          
+    <nav class="hidden md:flex items-center space-x-8 text-lg font-semibold">
+      <a href="/add-candidate" class="text-slate-600 hover:text-[#8757f8] transition-colors">Add-Candidate</a>
+      
+      <!-- Resume Creator Dropdown -->
+      <div class="relative group">
+        <button class="text-slate-600 hover:text-[#8757f8] transition-colors flex items-center gap-1">
+          Resume Creator
+          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        <div class="absolute top-full left-0 mt-2 w-64 bg-white/95 backdrop-blur-lg rounded-xl shadow-2xl border border-slate-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top scale-95 group-hover:scale-100 z-[9999]">
+          <div class="p-2">
+            <a href="/resume-creator" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">📋 Resume Creator</a>
+            <a href="/existing-candidate" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">👤 Existing Candidate</a>
+            <a href="/generalized-resume" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">📄 Generalized Resume</a>
+            <a href="/custom-resume" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">🎨 Custom Resume</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Ask Ally Dropdown -->
+      <div class="relative group">
+        <button class="text-slate-600 hover:text-[#8757f8] transition-colors flex items-center gap-1">
+          Ask Ally
+          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        <div class="absolute top-full left-0 mt-2 w-64 bg-white/95 backdrop-blur-lg rounded-xl shadow-2xl border border-slate-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top scale-95 group-hover:scale-100 z-[9999]">
+          <div class="p-2">
+            <a href="/ask-ally-chat" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">💬 Ask Anything</a>
+            <a href="/ask-ally-resume" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">📄 Resume Analysis</a>
+            <a href="/ask-ally-interview" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">🎯 Interview Questions</a>
+            <a href="/ask-ally-salary" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">💰 Salary Negotiation</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI-Companion Dropdown -->
+      <div class="relative group">
+        <button class="text-slate-600 hover:text-[#8757f8] transition-colors flex items-center gap-1">
+          AI-Companion
+          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        <div class="absolute top-full left-0 mt-2 w-64 bg-white/95 backdrop-blur-lg rounded-xl shadow-2xl border border-slate-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top scale-95 group-hover:scale-100 z-[9999]">
+          <div class="p-2">
+            <a href="/ai-companion" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">🤖 AI Companion</a>
+            <a href="/auto-mail" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">📧 Auto-Email</a>
+            <a href="/nursing-calculator" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">💰 Nursing Calculator</a>
+            <a href="/key-string-generator" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">🔍 Key String Generator</a>
+            <a href="/resume-key-generator" class="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-[#8757f8] rounded-lg transition-colors">📄 Resume Key Generator</a>
+            
+          </div>
+        </div>
+      </div>
+
+      <a href="/add-screenshot" class="text-slate-600 hover:text-[#8757f8] transition-colors">Add-Screenshots</a>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button class="md:hidden" id="mobile-menu-button">
+      <i data-lucide="menu" class="h-6 w-6 text-slate-700"></i>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu (Initially Hidden) -->
+<div class="fixed top-[88px] left-0 right-0 bg-white/95 backdrop-blur-lg border-b border-slate-200 hidden md:hidden z-40" id="mobile-menu">
+  <div class="container mx-auto px-6 py-4 space-y-2">
+    <a href="/add-candidate" class="block py-2 text-slate-600 hover:text-[#8757f8] transition-colors">Add-Candidate</a>
+    
+    <!-- Resume Creator Mobile Menu -->
+    <div class="py-2">
+      <div class="text-slate-600 font-medium mb-2">Resume Creator</div>
+      <div class="pl-4 space-y-1">
+        <a href="/resume-creator" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">📋 Resume Creator</a>
+        <a href="/existing-candidate" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">👤 Existing Candidate</a>
+        <a href="/custom-resume" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">📄 Custom Resume</a>
+        <a href="/generalized-resume" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">📄 Generalized Resume</a>
+      </div>
+    </div>
+    
+    <div class="py-2">
+      <div class="text-slate-600 font-medium mb-2">Ask Ally</div>
+      <div class="pl-4 space-y-1">
+        <a href="/ask-ally-chat" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">💬 Ask Anything</a>
+        <a href="/ask-ally-resume" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">📄 Resume Analysis</a>
+        <a href="/ask-ally-interview" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">🎯 Interview Questions</a>
+        <a href="/ask-ally-salary" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">💰 Salary Negotiation</a>
+      </div>
+    </div>
+    <div class="py-2">
+      <div class="text-slate-600 font-medium mb-2">AI-Companion</div>
+      <div class="pl-4 space-y-1">
+        <a href="/ai-companion" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">🤖 AI Companion</a>
+        <a href="/auto-mail" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">📧 Auto-Email</a>
+        <a href="/nursing-calculator" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">💰 Nursing Calculator</a>
+        <a href="/key-string-generator" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">🔍 Key String Generator</a>
+        <a href="/resume-key-generator" class="block py-1 text-slate-500 hover:text-[#8757f8] transition-colors">📄 Resume Key Generator</a>
+        
+      </div>
+
+    </div>
+    <a href="/add-screenshot" class="block py-2 text-slate-600 hover:text-[#8757f8] transition-colors">Add-Screenshots</a>
+  </div>
+</div>
+
+<script>
+// Mobile menu toggle functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+    }
+});
+</script>

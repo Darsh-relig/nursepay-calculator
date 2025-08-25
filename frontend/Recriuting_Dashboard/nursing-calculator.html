@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurse Pay Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen bg-white font-sans text-slate-700">
+    <header id="navbar"></header>
+
+    <div class="relative z-10 max-w-8xl mx-auto px-6 py-10 mt-32">
+        <section class="space-y-8 animate-slide-up">
+            
+            <!-- Header Section -->
+            <div class="text-center mb-12 animate-fade-in">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-yellow-400 rounded-2xl mb-4 shadow-lg">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                </div>
+                <h1 class="text-4xl font-bold text-slate-800">Nurse Pay Calculator</h1>
+            </div>
+
+            <!-- Main Content Container -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-8">
+                
+                <!-- Input Your Details Section -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6">Input Your Details</h2>
+                    
+                    <!-- Top Row Inputs -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">ZIP Code</label>
+                            <input type="text" id="zip-code" placeholder="Enter ZIP code" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Fiscal Year</label>
+                            <input type="text" id="fiscal-year" placeholder="Enter year" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Month</label>
+                            <select id="month" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200">
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Fetch Data Button -->
+                    <button id="fetch-data-btn" class="w-full md:w-auto px-6 py-3 bg-slate-200 text-slate-700 rounded-lg font-medium hover:bg-slate-300 transition-colors mb-4">
+                        Fetch Annual Per Diem Data
+                    </button>
+                    
+                    <!-- Per Diem Data Display -->
+                    <div id="per-diem-data" class="p-4 bg-slate-50 rounded-lg border border-slate-200 mb-6">
+                        <p class="text-slate-500">Enter your ZIP code and click "Fetch Annual Per Diem Data" to get rates</p>
+                    </div>
+                    
+                    <!-- Hourly Rate and Hours -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Hourly Rate ($)</label>
+                            <div class="flex items-center">
+                                <button id="decrease-rate" class="px-3 py-2 bg-slate-200 text-slate-700 rounded-l-lg hover:bg-slate-300 transition-colors">-</button>
+                                <input type="number" id="hourly-rate" placeholder="Enter hourly rate" step="0.01" class="flex-1 px-4 py-2 border-t border-b border-slate-300 text-center focus:outline-none focus:border-blue-500">
+                                <button id="increase-rate" class="px-3 py-2 bg-slate-200 text-slate-700 rounded-r-lg hover:bg-slate-300 transition-colors">+</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Weekly Hours</label>
+                            <div class="flex items-center">
+                                <button id="decrease-hours" class="px-3 py-2 bg-slate-200 text-slate-700 rounded-l-lg hover:bg-slate-300 transition-colors">-</button>
+                                <input type="number" id="weekly-hours" placeholder="Enter weekly hours" step="0.01" class="flex-1 px-4 py-2 border-t border-b border-slate-300 text-center focus:outline-none focus:border-blue-500">
+                                <button id="increase-hours" class="px-3 py-2 bg-slate-200 text-slate-700 rounded-r-lg hover:bg-slate-300 transition-colors">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tax Slider -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Suggested Tax %</label>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm text-slate-500">0</span>
+                            <input type="range" id="tax-percentage" min="0" max="50" value="25" class="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider">
+                            <span class="text-sm text-slate-500">50</span>
+                            <span id="tax-value" class="text-lg font-semibold text-slate-800">25%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Calculate Button -->
+                    <button id="calculate-btn" class="w-full px-6 py-3 bg-slate-200 text-slate-700 rounded-lg font-medium hover:bg-slate-300 transition-colors">
+                        Calculate Pay
+                    </button>
+                </div>
+                
+                <!-- Results Section -->
+                <div id="results-section" class="hidden">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6">Results</h2>
+                    
+                    <!-- Main Results -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="text-center p-6 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="text-sm text-slate-600 mb-2">Gross Weekly $</p>
+                            <p class="text-3xl font-bold text-slate-800" id="gross-weekly">$2,520</p>
+                        </div>
+                        <div class="text-center p-6 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="text-sm text-slate-600 mb-2">Per-Diem Rate($)</p>
+                            <p class="text-3xl font-bold text-slate-800" id="per-diem-rate">$1,925</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Divider -->
+                    <hr class="border-slate-300 my-6">
+                    
+                    <!-- Additional Results -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="text-center p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="text-sm text-slate-600 mb-1">Estimated Tax Deduction ($)</p>
+                            <p class="text-lg font-semibold text-slate-800" id="tax-deduction">$148.75</p>
+                        </div>
+                        <div class="text-center p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="text-sm text-slate-600 mb-1">Take-Home Pay ($)</p>
+                            <p class="text-lg font-bold text-slate-800" id="take-home-pay">$2,371.25</p>
+                        </div>
+                        <div class="text-center p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="text-sm text-slate-600 mb-1">Minimum Wage per Hour</p>
+                            <p class="text-lg font-semibold text-slate-800" id="min-wage-hour">$15.00</p>
+                        </div>
+                        <div class="text-center p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="text-sm text-slate-600 mb-1">Weekly Minimum Wage</p>
+                            <p class="text-lg font-semibold text-slate-800" id="min-wage-weekly">$540.00</p>
+                        </div>
+                        <div class="text-center p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <p class="text-sm text-slate-600 mb-1">Effective Hourly Rate ($)</p>
+                            <p class="text-lg font-semibold text-slate-800" id="effective-hourly">$65.87</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="Script/script.js" defer></script>
+    <script src="Script/nursing-calculator.js" defer></script>
+
+    <footer id="footer"></footer>
+
+    </body>
+</html>

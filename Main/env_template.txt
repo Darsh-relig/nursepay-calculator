@@ -1,0 +1,33 @@
+# Copy this file to .env and fill in your actual values
+
+# Database Configuration
+DATABASE_URL=postgresql://username:password@localhost:5432/recruiting_dashboard
+
+# Groq API Configuration
+GROQ_API_URL=https://api.groq.com/openai/v1/chat/completions
+
+# Groq API Keys for AI functionality
+GROQ_API_KEY=your_main_groq_api_key_here
+GROQ_API_KEY_SCOTT_SMITH=your_scott_smith_api_key_here
+GROQ_API_KEY_BHAVIK=your_bhavik_api_key_here
+GROQ_API_KEY_DANNY=your_danny_api_key_here
+GROQ_API_KEY_DHAIRYA=your_dhairya_api_key_here
+GROQ_API_KEY_PRASHANT=your_prashant_api_key_here
+GROQ_API_KEY_KASHISH=your_kashish_api_key_here
+GROQ_API_KEY_JIYA=your_jiya_api_key_here
+GROQ_API_KEY_REHAN=your_rehan_api_key_here
+GROQ_API_KEY_MUSKAN=your_muskan_api_key_here
+GROQ_API_KEY_EXTRA1=your_extra1_api_key_here
+GROQ_API_KEY_EXTRA2=your_extra2_api_key_here
+
+# Email Configuration for Auto-Apply functionality
+EMAIL_USER=your_email@gmail.com
+EMAIL_PASSWORD=your_app_password_here
+
+# Flask Configuration
+FLASK_ENV=production
+FLASK_DEBUG=False
+SECRET_KEY=your_secret_key_here_make_it_long_and_random
+
+# Render Configuration (auto-set by Render)
+RENDER_EXTERNAL_URL=https://your-app-name.onrender.com
